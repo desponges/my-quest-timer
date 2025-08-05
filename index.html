@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Creator & Timer By Sponges</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Quest Timer</h1>
+            <p>Upload your questions to create a timed quiz</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Format Example -->
+            <div class="format-example">
+                <h4>📝 Question Format Example:</h4>
+                <p style="margin-top: 15px; color: #6c757d; font-size: 0.9rem; margin-bottom: 20px; line-height: 1.6;">
+                    <strong>Instructions:</strong> Each question should be followed by 4 options, with the correct
+                    answer marked with "(correct)". <br> Use this command prompt in your AI.
+                </p>
+                <div class="format-text">
+                    Generate multiple-choice <span style = "color: red;">30 (you can edit this!)</span> questions based on the attached PDF in this exact format:
+
+                    Format Example:
+                    What is the capital of France?
+                    Paris (correct)
+                    London
+                    Berlin
+                    Madrid
+
+                    Requirements:
+
+                    One question per block
+                    Mark the correct answer with (correct)
+                    4 options per question
+                    Clear and concise wording
+                    Cover key topics from the document
+
+                    Output: Provide the questions in a downloadable .txt file.
+                  
+                </div>
+            </div>
+
+             <p style="margin-top: 15px; color: #6c757d; font-size: 0.9rem; margin-bottom: 20px; line-height: 1.6;">
+                    <strong>Tip:</strong> You can optionally input past questions to help your AI culture questions using your lecturers' question pattern.
+            </p>
+
+            <!-- Upload Section -->
+            <div id="upload-section">
+                <div class="upload-section">
+                    <h3 style="text-align: center; margin-bottom: 20px; color: #495057;">Upload Your Questions</h3>
+
+                    <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                        <div class="upload-icon">📁</div>
+                        <h4>Click to upload or drag & drop</h4>
+                        <p>Supported formats: .txt, .csv</p>
+                    </div>
+
+                    <input type="file" id="fileInput" class="file-input" accept=".txt,.csv"
+                        onchange="handleFileUpload(event)">
+
+                    <div id="fileInfo" class="file-info">
+                        <strong>File uploaded:</strong> <span id="fileName"></span>
+                        <br><strong>Questions found:</strong> <span id="questionCount">0</span>
+                    </div>
+
+                    <div id="errorMessage" class="error-message"></div>
+                </div>
+
+                <div class="time-controls">
+                    <span>⏱️ Quiz Time (Minutes):</span>
+                    <button onclick="adjustTime(-1)">−</button>
+                    <input type="number" id="quizTime" min="1" max="120" value="10">
+                    <button onclick="adjustTime(1)">+</button>
+                </div>
+
+                <div style="text-align: center;">
+                    <button onclick="startQuiz()" id="startBtn" class="btn" disabled>🚀 Start Quiz</button>
+                    <button onclick="resetQuiz()" class="btn btn-secondary">🔄 Reset</button>
+                </div>
+            </div>
+
+            <!-- Quiz Section -->
+            <div id="quiz-section" class="quiz-section">
+                <div class="quiz-header">
+                    <div class="question-counter">Question 1/0</div>
+                    <div class="timer-container">
+                        <div class="timer-circle">
+                            <svg class="timer-svg" viewBox="0 0 100 100">
+                                <circle class="timer-base" cx="50" cy="50" r="45"></circle>
+                                <circle class="timer-progress" cx="50" cy="50" r="45" stroke-dasharray="283"
+                                    stroke-dashoffset="0"></circle>
+                            </svg>
+                            <div class="timer-text">10:00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="quiz"></div>
+
+                <div class="quiz-controls">
+                    <button onclick="goBackToMain()" class="btn btn-secondary">← Back to Main</button>
+                    <div style="display: flex; gap: 10px;">
+                        <button onclick="previousQuestion()" id="prevBtn" class="btn btn-secondary" disabled>←
+                            Previous</button>
+                        <button onclick="nextQuestion()" id="nextBtn" class="btn" disabled>Next →</button>
+                        <button onclick="submitQuiz()" id="submitBtn" class="btn" style="display: none;">Submit
+                            Quiz</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results-section" class="results-section">
+                <h2>🎉 Quiz Complete!</h2>
+                <div id="score-display" class="score-display">Your score: 0/0</div>
+                <button onclick="showAnswers()" class="btn">📋 Review Answers</button>
+                <button onclick="retakeQuiz()" class="btn btn-secondary">🔄 Retake Quiz</button>
+                <div id="answers-review" class="hidden"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
